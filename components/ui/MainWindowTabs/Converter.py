@@ -6,13 +6,11 @@ class Converter(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
 
-        # Atribut
         self.raw_path = None
         self.mapping_path = None
         self.dfs = {}
         self.mapping = {}
 
-        # Widgets
         self.label_raw = QLabel("File Data Mentah: (belum dipilih)")
         self.btn_raw = QPushButton("Pilih File Raw")
         self.btn_raw.clicked.connect(self.select_raw_file)
@@ -24,12 +22,10 @@ class Converter(QtWidgets.QWidget):
         self.btn_convert = QPushButton("Konversi Nama Toko dan Simpan")
         self.btn_convert.clicked.connect(self.convert_and_save)
 
-        # Log
         self.label_log = QLabel("Log Aplikasi:")
         self.log = QTextEdit()
         self.log.setReadOnly(True)
 
-        # Layout
         top_row = QHBoxLayout()
         top_row.addWidget(self.btn_raw)
         top_row.addWidget(self.label_raw)
@@ -91,17 +87,14 @@ class Converter(QtWidgets.QWidget):
             if not self.dfs:
                 return
 
-        # Ambil semua nama unik dari sheet yang ada
         all_names_series = pd.concat([
             df['Nama Toko'] for df in self.dfs.values() if 'Nama Toko' in df.columns
         ], ignore_index=True).dropna().drop_duplicates().reset_index(drop=True)
 
         all_norm = all_names_series.apply(self.normalize)
 
-        # gunakan mapping jika tersedia (sudah dinormalisasi saat load)
         mapping_norm = {k: v for k, v in self.mapping.items()} if self.mapping else {}
 
-        # mulai indeks jika perlu generate baru
         next_idx = 1
         if mapping_norm:
             nums = [int(re.sub(r"\D", "", v)) for v in mapping_norm.values() if re.sub(r"\D", "", v).isdigit()]
@@ -121,7 +114,6 @@ class Converter(QtWidgets.QWidget):
         final_mapping = mapping_norm.copy()
         final_mapping.update(generated)
 
-        # terapkan mapping ke setiap sheet
         for key, df in self.dfs.items():
             if 'Nama Toko' not in df.columns:
                 QMessageBox.warning(self, "Peringatan", f"Sheet '{key}' tidak berisi kolom 'Nama Toko'. Lewati.")
@@ -133,7 +125,6 @@ class Converter(QtWidgets.QWidget):
             df.drop(columns=['Nama Toko', 'Nama_norm'], inplace=True, errors='ignore')
             self.log_msg(f"Sheet {key}: ID Toko ditambahkan")
 
-        # Buat DataFrame mapping dengan nama yang bisa dibaca
         orig_map = {self.normalize(n): n for n in all_names_series}
         mapping_df = pd.DataFrame([(k, v) for k, v in final_mapping.items()], columns=['Nama_norm', 'ID Toko'])
         mapping_df['Nama Toko'] = mapping_df['Nama_norm'].map(orig_map).fillna(mapping_df['Nama_norm'])

@@ -6,7 +6,6 @@ class CreditWidget(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
 
-        # Layout Utama
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(40, 40, 40, 40)
         main_layout.setSpacing(20)
@@ -41,7 +40,6 @@ class CreditWidget(QtWidgets.QWidget):
         form_layout.setVerticalSpacing(10)
         form_layout.setContentsMargins(20, 10, 20, 10)
 
-        # Style untuk Label Form
         label_style = "color: #3498db; font-weight: bold; font-size: 14px; border: none;"
         value_style = "color: white; font-size: 14px; border: none;"
 
@@ -58,14 +56,12 @@ class CreditWidget(QtWidgets.QWidget):
         form_layout.addRow(name_label, name_val)
         form_layout.addRow(nim_label, nim_val)
 
-        # Menyusun semuanya ke layout utama
         main_layout.addStretch()
         main_layout.addWidget(self.image, alignment=QtCore.Qt.AlignCenter)
         main_layout.addWidget(self.desc_label, alignment=QtCore.Qt.AlignCenter)
         main_layout.addWidget(form_container, alignment=QtCore.Qt.AlignCenter)
         main_layout.addStretch()
 
-        # Label Copyright di bawah
         footer = QLabel("© 2025 Irfan Kurniawan - Teknik Informatika")
         footer.setStyleSheet("color: #555555; font-size: 11px;")
         main_layout.addWidget(footer, alignment=QtCore.Qt.AlignCenter)

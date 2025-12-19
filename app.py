@@ -11,7 +11,7 @@ class AppController:
 
     def show_main_window(self):
         self.main = MainWindow()
-        self.main.show()
+        self.main.show() 
 
 if __name__ == '__main__':
     app = QtWidgets.QApplication(sys.argv)

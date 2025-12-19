@@ -26,8 +26,8 @@ class CreditWidget(QtWidgets.QWidget):
         """)
 
         self.desc_label = QLabel(
-            "Aplikasi ini digunakan sebagai program pendukung skripsi\n"
-            "untuk menjaga privasi data nama toko perusahaan."
+            "Mahasiswa Teknik Informatika Universitas Putra Indonesia YPTK Padang\n"
+            "Pembuat Program Konversi Nama Toko"
         )
         self.desc_label.setAlignment(QtCore.Qt.AlignCenter)
         self.desc_label.setStyleSheet("color: #bbbbbb; font-size: 13px; font-style: italic;")
